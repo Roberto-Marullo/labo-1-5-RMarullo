@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Labo4\Labo4.csproj" />
+    <ProjectReference Include="..\MaLibrairieForme\MaLibrairieForme.csproj" />
+    <ProjectReference Include="..\OptionsLibrary\OptionsLibrary.csproj" />
+  </ItemGroup>
+
+</Project>

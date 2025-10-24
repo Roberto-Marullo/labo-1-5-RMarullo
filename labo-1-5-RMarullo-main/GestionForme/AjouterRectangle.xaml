@@ -1,0 +1,23 @@
+﻿<Window x:Class="GestionForme.AjouterRectangle"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GestionForme"
+        mc:Ignorable="d"
+        Title="AjouterRectangle" Height="400" Width="300">
+    <Grid>
+        <StackPanel>
+            <Label Content="Rectangle" FontSize="20"></Label>
+            <Label Content="Longeur"></Label>
+            <TextBox x:Name="LongeurRectangle" Text=""></TextBox>
+            <Label Content="Largeur"></Label>
+            <TextBox x:Name="LargeurRectangle" Text=""></TextBox>
+            <Label Content="Point Accroche X"></Label>
+            <TextBox x:Name="PAXRectangle" Text=""></TextBox>
+            <Label Content="Point Accroche Y"></Label>
+            <TextBox x:Name="PAYRectangle" Text=""></TextBox>
+            <Button x:Name="RectangleAjouter" Content="Ajouter Rectangle" Click="RectangleAjouter_Click"></Button>
+        </StackPanel>
+    </Grid>
+</Window>

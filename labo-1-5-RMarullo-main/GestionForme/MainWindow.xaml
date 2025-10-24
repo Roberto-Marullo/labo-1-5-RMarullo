@@ -1,0 +1,59 @@
+﻿<Window x:Class="GestionForme.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GestionForme"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="400" Width="500">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40*"></RowDefinition>
+            <RowDefinition Height="40*"></RowDefinition>
+            <RowDefinition Height="20*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.ColumnSpan="3" Grid.Row="0">
+            <Menu Height="22" Margin="0,0,0,0" Background="#FFCDCBCB">
+                <MenuItem x:Name="Menu_Forme" Header="Forme">
+                    <MenuItem x:Name="FormeCarre" Header="Ajouter Carre" Click="Add_Forme_Carre"/>
+                    <MenuItem x:Name="FormeRectangle" Header="Ajouter Rectangle" Click="Add_Forme_Rectangle"/>
+                    <MenuItem x:Name="FormeCercle" Header="Ajouter Cercle" Click="Add_Forme_Cercle"/>
+                    <Separator/>
+                    <Separator/>
+                    <MenuItem x:Name="Menu_Exit" Header="Exit" Click="Menu_Exit_Click" FontWeight="Bold"/>
+                </MenuItem>
+                <MenuItem x:Name="Menu_Carre" Header="Creer Carre" Click="Creer_Carre"/>
+                <MenuItem x:Name="Menu_Options" Header="Options" Click="Menu_Options_Click"/>
+            </Menu>
+            <ListView Grid.Row="0" x:Name="ListFormes"/>
+        </StackPanel>
+        <DataGrid Grid.Row="1" x:Name="ListCarres" ItemsSource="{Binding}" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Coordonées" Binding="{Binding PointAccroche}"/>
+                <DataGridTextColumn Header="Longueur" Binding="{Binding Longueur}"/>
+                <DataGridTemplateColumn Header="Supprimer" Width="*" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="SupprimerCarre" Content="Supprimer" Height="auto" Width="auto" BorderBrush="White" FontWeight="Bold" FontSize="16" Foreground="White" Click="SupprimerCarre_Click">
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Modifier" Width="*" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="ModifierCarre" Content="Modifier" Height="auto" Width="auto" BorderBrush="White" FontWeight="Bold" FontSize="16" Foreground="White" Click="ModifierCarre_Click">
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="2">
+        <Label Content="Affichage Selection"></Label>
+        <Label x:Name="labelSelection" BorderThickness="1" BorderBrush="Black" Height="50"></Label>
+        </StackPanel>
+
+    </Grid>
+    
+</Window>
